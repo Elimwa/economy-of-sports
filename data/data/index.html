@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economy of Sports | NBA & WNBA Finance Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--bg-base:#04080f;--bg-surface:#080e17;--bg-card:#0c1520;--bg-raised:#111e2c;--border:#1a2d42;--border-bright:#2a4560;--gold:#f5b800;--gold-dim:#f5b80025;--gold-mid:#f5b80050;--green:#00e5a0;--red:#ff4d6d;--text-primary:#e8edf5;--text-secondary:#7a93af;--text-muted:#4a6178;--accent-blue:#1a7ec8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg-base);color:var(--text-primary);font-family:'DM Sans',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(245,184,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,184,0,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.container{max-width:1300px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.ticker-bar{background:#020509;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;overflow:hidden;white-space:nowrap;height:38px;display:flex;align-items:center}
+.ticker-label{background:var(--gold);color:#000;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:1.5px;padding:0 14px;height:100%;display:flex;align-items:center;flex-shrink:0;text-transform:uppercase}
+.ticker-scroll{overflow:hidden;flex:1}
+.ticker-content{display:inline-block;animation:scroll 55s linear infinite;font-size:.8rem;color:#8aaccc;font-family:'DM Mono',monospace;padding:0 20px}
+.ticker-content .item{margin-right:50px}
+.ticker-content .up{color:var(--green);margin:0 5px}.ticker-content .dn{color:var(--red);margin:0 5px}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.site-header{padding:16px 0;border-bottom:1px solid var(--border);position:relative;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:#fff;letter-spacing:-1px;line-height:1}
+.brand-name em{color:var(--gold);font-style:normal}
+.brand-sub{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;border-left:2px solid var(--border-bright);padding-left:10px}
+.sport-nav{display:flex;gap:2px;flex-wrap:wrap}
+.sport-dropdown{position:relative;display:inline-block}
+.sport-dropdown-btn{background:transparent;color:var(--text-secondary);border:1px solid transparent;padding:8px 14px;font-size:.82rem;font-weight:500;cursor:pointer;border-radius:4px;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sport-dropdown-btn i:first-child{font-size:.85rem}.sport-dropdown-btn .fa-chevron-down{font-size:.6rem;transition:transform .2s}
+.sport-dropdown:hover .sport-dropdown-btn{background:var(--bg-raised);color:var(--text-primary);border-color:var(--border-bright)}
+.sport-dropdown:hover .sport-dropdown-btn .fa-chevron-down{transform:rotate(180deg)}
+.sport-dropdown-menu{position:absolute;top:100%;left:0;background:var(--bg-card);border:1px solid var(--border-bright);border-radius:8px;min-width:220px;padding:8px 0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .2s;z-index:50;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.sport-dropdown:hover .sport-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.sport-dropdown-menu a{display:block;padding:8px 18px;color:var(--text-secondary);text-decoration:none;font-size:.82rem;transition:all .15s;white-space:nowrap;cursor:pointer}
+.sport-dropdown-menu a:hover{background:var(--bg-raised);color:var(--gold)}
+.sport-dropdown-menu a.active{color:var(--gold);background:var(--gold-dim);border-left:3px solid var(--gold)}
+.menu-section{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--text-muted);padding:6px 18px 2px;text-transform:uppercase;letter-spacing:1px}
+.sport-dropdown-btn.active-league{color:var(--gold)!important;background:var(--gold-dim)!important;border-color:var(--gold-mid)!important}
+.hero{margin:28px 0;display:grid;grid-template-columns:1fr 360px;gap:20px;min-height:300px}
+.hero-main{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:36px 36px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero-main::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(245,184,0,.08) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px}
+.tag-gold{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-mid)}
+.tag-green{background:rgba(0,229,160,.1);color:var(--green);border:1px solid rgba(0,229,160,.3)}
+.tag-red{background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.3)}
+.hero-main h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.4rem;line-height:1.1;margin-bottom:14px;color:#fff;max-width:580px}
+.hero-desc{color:var(--text-secondary);font-size:1rem;max-width:520px;margin-bottom:24px}
+.hero-kpis{display:flex;gap:32px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap}
+.kpi-block{display:flex;flex-direction:column}
+.kpi-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.8rem;color:#fff;line-height:1}
+.kpi-val .delta-up{color:var(--green);font-size:1rem;margin-left:4px}.kpi-val .delta-dn{color:var(--red);font-size:1rem;margin-left:4px}
+.kpi-label{color:var(--text-muted);font-size:.75rem;margin-top:3px}
+.hero-side{display:flex;flex-direction:column;gap:14px}
+.side-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;flex:1;transition:border-color .2s;cursor:pointer}
+.side-card:hover{border-color:var(--border-bright)}
+.side-card-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-family:'DM Mono',monospace}
+.side-card-headline{font-size:.92rem;font-weight:500;color:var(--text-primary);line-height:1.35;margin-bottom:10px}
+.side-card-value{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.4rem;color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:36px 0 16px;gap:12px;flex-wrap:wrap}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+.section-title i{color:var(--gold);font-size:1.1rem}
+.section-note{font-size:.78rem;color:var(--text-muted)}
+.current-league-badge{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-mid);padding:6px 16px;border-radius:20px;font-size:.78rem;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.data-table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg-surface)}
+th{text-align:left;padding:12px 18px;font-size:.7rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);font-weight:500;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:14px 18px;font-size:.88rem;border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.team-cell{display:flex;align-items:center;gap:10px}
+.team-crest{width:28px;height:28px;background:var(--bg-raised);border:1px solid var(--border-bright);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;color:var(--gold);flex-shrink:0}
+.team-name{font-weight:600}
+.league-badge{font-family:'DM Mono',monospace;font-size:.68rem;background:var(--bg-raised);border:1px solid var(--border);color:var(--text-muted);padding:2px 8px;border-radius:4px}
+.league-badge.nba{color:var(--accent-blue);border-color:rgba(26,126,200,.4)}
+.league-badge.wnba{color:#ff8a3d;border-color:rgba(255,138,61,.4)}
+.sponsor-chip{background:var(--bg-raised);border:1px solid var(--border);color:var(--text-secondary);padding:4px 10px;border-radius:6px;font-size:.78rem}
+.placement-text{color:var(--gold);font-weight:600;font-size:.82rem}
+.val-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#fff}
+.trend-up{color:var(--green)}.trend-dn{color:var(--red)}.trend-flat{color:var(--text-muted)}
+.rank-num{font-family:'DM Mono',monospace;font-size:.78rem;color:var(--text-muted)}
+.rank-num.top{color:var(--gold);font-weight:600}
+.clickable-row{cursor:pointer}
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-bottom:50px}
+.deal-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s;cursor:pointer}
+.deal-card:hover{border-color:var(--border-bright);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.deal-card-img{height:100px;background:var(--bg-raised);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--gold)}
+.deal-card-body{padding:16px}
+.deal-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.deal-card-body h3{font-size:.95rem;font-weight:600;margin-bottom:4px;line-height:1.3}
+.deal-card-body p{color:var(--text-secondary);font-size:.82rem;line-height:1.4}
+.deal-value{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.deal-time{font-size:.7rem;color:var(--text-muted);font-family:'DM Mono',monospace}
+.empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--text-muted);font-size:.9rem}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:20px;padding:30px;max-width:550px;width:100%;max-height:80vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.3rem;line-height:1}
+.modal-close:hover{color:var(--gold)}
+.modal h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.7rem;margin-bottom:18px;padding-right:30px}
+.modal-stat-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);gap:16px}
+.modal-stat-row span:first-child{color:var(--text-muted);font-size:.82rem}
+.modal-stat-row span:last-child{font-weight:600;font-size:.88rem;text-align:right}
+.site-footer{border-top:1px solid var(--border);padding:24px 0;margin-top:20px;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text-muted);letter-spacing:1px}
+.footer-brand em{color:var(--gold);font-style:normal}
+.footer-note{font-size:.72rem;color:var(--text-muted)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-muted);margin-right:6px}
+.status-dot.live{background:var(--green);box-shadow:0 0 8px var(--green)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-side{flex-direction:row}.hero-main h1{font-size:1.8rem}}
+@media(max-width:600px){.hero-side{flex-direction:column}.brand-name{font-size:1.5rem}.deals-grid{grid-template-columns:1fr}.hero-main{padding:24px}}
+</style>
+</head>
+<body>
+<div class="ticker-bar"><div class="ticker-label">LIVE</div><div class="ticker-scroll"><div class="ticker-content" id="tickerData"></div></div></div>
+<header class="site-header"><div class="container"><div class="header-inner">
+  <div class="brand"><div class="brand-name">ECONOMY <em>of</em> SPORTS</div><div class="brand-sub">NBA · WNBA Finance</div></div>
+  <nav class="sport-nav" id="sportNav"></nav>
+</div></div></header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-main">
+      <div><div class="hero-eyebrow" id="heroEyebrow"></div><h1 id="heroTitle"></h1><p class="hero-desc" id="heroDesc"></p></div>
+      <div class="hero-kpis" id="heroKpis"></div>
+    </div>
+    <div class="hero-side" id="heroSide"></div>
+  </section>
+
+  <div class="section-head">
+    <div class="section-title"><i class="fa-solid fa-newspaper"></i> Live Deal News <span id="newsStatus" style="font-size:.7rem;margin-left:8px;color:var(--text-muted)"></span></div>
+    <span class="section-note" id="newsUpdated">Loading…</span>
+  </div>
+  <div class="deals-grid" id="newsGrid"></div>
+
+  <div class="section-head"><div class="section-title"><i class="fa-solid fa-building-columns"></i> Franchise Valuations</div><span class="current-league-badge" id="valuationBadge"></span></div>
+  <div class="data-table-wrap"><table><thead><tr><th>#</th><th>Team</th><th>League</th><th>Valuation</th><th>YoY</th><th>Revenue</th><th>Owner</th></tr></thead><tbody id="valuationBody"></tbody></table></div>
+
+  <div class="section-head"><div class="section-title"><i class="fa-solid fa-handshake"></i> Sponsorship Deals</div><span class="current-league-badge" id="sponsorBadge"></span></div>
+  <div class="data-table-wrap"><table><thead><tr><th>Brand</th><th>Partner</th><th>League</th><th>Type</th><th>Annual Value</th><th>Term</th></tr></thead><tbody id="sponsorBody"></tbody></table></div>
+
+  <div class="section-head"><div class="section-title"><i class="fa-solid fa-money-bill-trend-up"></i> Top Player Earnings</div><span class="current-league-badge" id="salaryBadge"></span></div>
+  <div class="data-table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>Team</th><th>League</th><th>Salary</th><th>Endorsements</th><th>Total</th></tr></thead><tbody id="salaryBody"></tbody></table></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div class="footer-brand">ECONOMY <em>of</em> SPORTS</div>
+  <div class="footer-note">News auto-updates via GitHub Actions · Finance numbers manually curated</div>
+</div></footer>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal"><button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button><div id="modalContent"></div></div></div>
+
+<script>
+const LEAGUES={all:{label:'All Leagues',icon:'fa-globe'},nba:{label:'NBA',icon:'fa-basketball'},wnba:{label:'WNBA',icon:'fa-basketball'}};
+let currentLeague='all';
+let FINANCE={valuations:[],sponsorships:[],salaries:[]};
+let NEWS={updatedAt:null,articles:[]};
+
+const $=id=>document.getElementById(id);
+const fmtM=v=>v>=1000?`$${(v/1000).toFixed(2)}B`:`$${v.toFixed(0)}M`;
+const fmtP=v=>`$${v.toFixed(2)}M`;
+const badgeFor=l=>`<span class="league-badge ${l}">${LEAGUES[l].label}</span>`;
+const match=l=>currentLeague==='all'||l===currentLeague||(l==='both');
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function timeAgo(iso){
+  if(!iso)return'';
+  const d=new Date(iso);if(isNaN(d))return'';
+  const s=Math.floor((Date.now()-d)/1000);
+  if(s<60)return s+'s ago';
+  if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
+
+function renderNav(){
+  $('sportNav').innerHTML=Object.entries(LEAGUES).map(([k,L])=>{
+    const active=currentLeague===k?' active-league':'';
+    const items=[{l:'Overview',s:'League'},{l:'Valuations',s:'Finance'},{l:'Sponsorships',s:'Finance'},{l:'Player Earnings',s:'Finance'},{l:'Deal News',s:'News'}];
+    let last='';const menu=items.map(it=>{let h='';if(it.s!==last){h+=`<div class="menu-section">${it.s}</div>`;last=it.s}h+=`<a data-league="${k}">${it.l}</a>`;return h}).join('');
+    return `<div class="sport-dropdown"><button class="sport-dropdown-btn${active}" data-league="${k}"><i class="fa-solid ${L.icon}"></i> ${L.label}<i class="fa-solid fa-chevron-down"></i></button><div class="sport-dropdown-menu">${menu}</div></div>`;
+  }).join('');
+  $('sportNav').querySelectorAll('[data-league]').forEach(el=>el.onclick=e=>{e.preventDefault();setLeague(el.dataset.league)});
+}
+
+function renderHero(){
+  const L=LEAGUES[currentLeague];const label=currentLeague==='all'?'NBA & WNBA':L.label;
+  $('heroEyebrow').innerHTML=`<span class="tag tag-gold">${label}</span><span class="tag tag-green">Finance Intelligence</span>`;
+  $('heroTitle').textContent=currentLeague==='all'?'The Money Behind Basketball':`${L.label}: The Business of the Game`;
+  $('heroDesc').textContent=currentLeague==='all'?'Tracking franchise valuations, sponsorship deals, player earnings, and media rights across the NBA and WNBA.':currentLeague==='nba'?'Franchise valuations, league-wide sponsorships, media rights, and the highest-paid players in the NBA.':'Rapidly growing valuations, record media rights, and surging endorsement power across the WNBA.';
+  const kpis=currentLeague==='all'
+    ?[['$4.0B','Avg NBA franchise value','+8%'],['$96M','Avg WNBA franchise value','+25%'],['$77B','NBA media rights (11 yr)','new']]
+    :currentLeague==='nba'
+    ?[['$4.0B','Avg franchise value','+8%'],['$140.6M','2024-25 salary cap','+10%'],['$77B','Media rights (11 yr)','new']]
+    :[['$96M','Avg franchise value','+25%'],['$2.2B','Media rights (11 yr)','new'],['$200M','Annual media revenue','+300%']];
+  $('heroKpis').innerHTML=kpis.map(([v,l,d])=>`<div class="kpi-block"><div class="kpi-val">${v}<span class="delta-up">${d}</span></div><div class="kpi-label">${l}</div></div>`).join('');
+  const side=NEWS.articles.filter(a=>match(a.league)).slice(0,3);
+  $('heroSide').innerHTML=side.length?side.map(a=>`<div class="side-card" data-article='${esc(JSON.stringify(a))}'><div class="side-card-label">${a.league==='both'?'NBA / WNBA':LEAGUES[a.league].label} · ${timeAgo(a.publishedAt)}</div><div class="side-card-headline">${esc(a.title)}</div><div class="side-card-value">${esc(a.source)}</div></div>`).join(''):`<div class="side-card"><div class="side-card-label">Waiting for news</div><div class="side-card-headline">News feed will populate on next scheduled run.</div></div>`;
+  $('heroSide').querySelectorAll('[data-article]').forEach(el=>el.onclick=()=>showArticle(JSON.parse(el.dataset.article)));
+}
+
+function renderValuations(){
+  const rows=FINANCE.valuations.filter(r=>match(r.league));
+  $('valuationBadge').innerHTML=`<i class="fa-solid fa-filter"></i> ${currentLeague==='all'?'NBA & WNBA':LEAGUES[currentLeague].label}`;
+  $('valuationBody').innerHTML=rows.map((r,i)=>`<tr class="clickable-row" data-row='${esc(JSON.stringify(r))}'><td><span class="rank-num ${i<3?'top':''}">${r.rank}</span></td><td><div class="team-cell"><div class="team-crest">${esc(r.abbr)}</div><span class="team-name">${esc(r.team)}</span></div></td><td>${badgeFor(r.league)}</td><td><span class="val-text">${fmtM(r.valueM)}</span></td><td><span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> ${r.yoy.toFixed(1)}%</span></td><t
