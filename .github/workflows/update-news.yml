@@ -1,0 +1,34 @@
+name: Update News Feed
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes
+  workflow_dispatch:          # allows manual run from Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run news fetcher
+        env:
+          PERIGON_API_KEY: ${{ secrets.PERIGON_API_KEY }}
+        run: node scripts/fetch-news.js
+
+      - name: Commit updated news.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update news feed [skip ci]"
+          git push
