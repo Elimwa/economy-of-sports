@@ -1,0 +1,49 @@
+{
+  "updatedAt": "2026-12-09T00:00:00Z",
+  "note": "Manually curated from Forbes / Sportico. Edit numbers when new valuations publish.",
+  "valuations": [
+    { "rank": 1, "team": "Golden State Warriors", "abbr": "GSW", "league": "nba", "valueM": 8800, "yoy": 9.0, "revenueM": 780, "owner": "Joe Lacob" },
+    { "rank": 2, "team": "New York Knicks", "abbr": "NYK", "league": "nba", "valueM": 7500, "yoy": 8.5, "revenueM": 620, "owner": "MSG Sports" },
+    { "rank": 3, "team": "Los Angeles Lakers", "abbr": "LAL", "league": "nba", "valueM": 7100, "yoy": 7.6, "revenueM": 590, "owner": "Buss Family / AEG" },
+    { "rank": 4, "team": "Chicago Bulls", "abbr": "CHI", "league": "nba", "valueM": 5000, "yoy": 6.4, "revenueM": 420, "owner": "Jerry Reinsdorf" },
+    { "rank": 5, "team": "Boston Celtics", "abbr": "BOS", "league": "nba", "valueM": 4900, "yoy": 8.1, "revenueM": 450, "owner": "Wyc Grousbeck" },
+    { "rank": 6, "team": "Los Angeles Clippers", "abbr": "LAC", "league": "nba", "valueM": 4600, "yoy": 10.2, "revenueM": 410, "owner": "Steve Ballmer" },
+    { "rank": 7, "team": "Miami Heat", "abbr": "MIA", "league": "nba", "valueM": 4300, "yoy": 7.0, "revenueM": 390, "owner": "Micky Arison" },
+    { "rank": 8, "team": "Brooklyn Nets", "abbr": "BKN", "league": "nba", "valueM": 4000, "yoy": 5.9, "revenueM": 360, "owner": "Joe Tsai" },
+    { "rank": 9, "team": "New York Liberty", "abbr": "NYL", "league": "wnba", "valueM": 450, "yoy": 30.0, "revenueM": 55, "owner": "Tsai / Clara Wu" },
+    { "rank": 10, "team": "Las Vegas Aces", "abbr": "LVA", "league": "wnba", "valueM": 320, "yoy": 24.0, "revenueM": 42, "owner": "Mark Davis" },
+    { "rank": 11, "team": "Indiana Fever", "abbr": "IND", "league": "wnba", "valueM": 300, "yoy": 35.0, "revenueM": 40, "owner": "Herb Simon" },
+    { "rank": 12, "team": "Golden State Valkyries", "abbr": "GSV", "league": "wnba", "valueM": 280, "yoy": 40.0, "revenueM": 30, "owner": "Joe Lacob" },
+    { "rank": 13, "team": "Los Angeles Sparks", "abbr": "LAS", "league": "wnba", "valueM": 240, "yoy": 18.0, "revenueM": 33, "owner": "Eric Holoman" },
+    { "rank": 14, "team": "Seattle Storm", "abbr": "SEA", "league": "wnba", "valueM": 220, "yoy": 16.0, "revenueM": 31, "owner": "Storm Ownership" },
+    { "rank": 15, "team": "Chicago Sky", "abbr": "CHI", "league": "wnba", "valueM": 200, "yoy": 15.0, "revenueM": 28, "owner": "Sky Ownership" }
+  ],
+  "sponsorships": [
+    { "brand": "Nike", "partner": "NBA (league-wide)", "league": "nba", "type": "Apparel", "annualM": 1000, "term": "2017–2037" },
+    { "brand": "Google", "partner": "NBA (league-wide)", "league": "nba", "type": "Jersey patch", "annualM": 180, "term": "2023–2027" },
+    { "brand": "Coinbase", "partner": "NBA (league-wide)", "league": "nba", "type": "Crypto partner", "annualM": 25, "term": "2021–2026" },
+    { "brand": "Michelob ULTRA", "partner": "NBA (league-wide)", "league": "nba", "type": "Beer", "annualM": 20, "term": "2022–2027" },
+    { "brand": "DraftKings", "partner": "NBA (league-wide)", "league": "nba", "type": "Sportsbook", "annualM": 15, "term": "2021–2027" },
+    { "brand": "Nike", "partner": "WNBA (league-wide)", "league": "wnba", "type": "Apparel", "annualM": 30, "term": "2020–2030" },
+    { "brand": "Google", "partner": "WNBA (league-wide)", "league": "wnba", "type": "Jersey patch", "annualM": 7, "term": "2023–2027" },
+    { "brand": "Prime Video", "partner": "WNBA (league-wide)", "league": "wnba", "type": "Streaming", "annualM": 5, "term": "2024–2028" },
+    { "brand": "AT&T", "partner": "WNBA (league-wide)", "league": "wnba", "type": "Telecom", "annualM": 4, "term": "2022–2026" },
+    { "brand": "Nike", "partner": "Caitlin Clark (IND)", "league": "wnba", "type": "Signature shoe", "annualM": 3, "term": "2024–2030" },
+    { "brand": "CarMax", "partner": "New York Liberty", "league": "wnba", "type": "Jersey patch", "annualM": 2.5, "term": "2024–2027" },
+    { "brand": "Ally Financial", "partner": "WNBA (league-wide)", "league": "wnba", "type": "Banking", "annualM": 3.5, "term": "2022–2027" }
+  ],
+  "salaries": [
+    { "rank": 1, "player": "Stephen Curry", "team": "Golden State Warriors", "league": "nba", "salaryM": 55.8, "endorsementsM": 100.0, "totalM": 155.8 },
+    { "rank": 2, "player": "LeBron James", "team": "Los Angeles Lakers", "league": "nba", "salaryM": 48.7, "endorsementsM": 70.0, "totalM": 118.7 },
+    { "rank": 3, "player": "Giannis Antetokounmpo", "team": "Milwaukee Bucks", "league": "nba", "salaryM": 48.8, "endorsementsM": 60.0, "totalM": 108.8 },
+    { "rank": 4, "player": "Kevin Durant", "team": "Phoenix Suns", "league": "nba", "salaryM": 49.9, "endorsementsM": 50.0, "totalM": 99.9 },
+    { "rank": 5, "player": "Damian Lillard", "team": "Milwaukee Bucks", "league": "nba", "salaryM": 48.8, "endorsementsM": 30.0, "totalM": 78.8 },
+    { "rank": 6, "player": "Caitlin Clark", "team": "Indiana Fever", "league": "wnba", "salaryM": 0.34, "endorsementsM": 11.0, "totalM": 11.34 },
+    { "rank": 7, "player": "Arike Ogunbowale", "team": "Dallas Wings", "league": "wnba", "salaryM": 0.25, "endorsementsM": 2.0, "totalM": 2.25 },
+    { "rank": 8, "player": "A'ja Wilson", "team": "Las Vegas Aces", "league": "wnba", "salaryM": 0.20, "endorsementsM": 3.0, "totalM": 3.20 },
+    { "rank": 9, "player": "Breanna Stewart", "team": "New York Liberty", "league": "wnba", "salaryM": 0.22, "endorsementsM": 2.5, "totalM": 2.72 },
+    { "rank": 10, "player": "Sabrina Ionescu", "team": "New York Liberty", "league": "wnba", "salaryM": 0.20, "endorsementsM": 4.0, "totalM": 4.20 },
+    { "rank": 11, "player": "Kelsey Plum", "team": "Los Angeles Sparks", "league": "wnba", "salaryM": 0.22, "endorsementsM": 1.8, "totalM": 2.02 },
+    { "rank": 12, "player": "Angel Reese", "team": "Chicago Sky", "league": "wnba", "salaryM": 0.19, "endorsementsM": 2.2, "totalM": 2.39 }
+  ]
+    }
